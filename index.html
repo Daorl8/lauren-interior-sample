@@ -192,6 +192,8 @@ html:not(.js) .tabs{ display:none; }
 .hours{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:2px 14px; font-variant-numeric:tabular-nums; }
 .studio .btns{ padding:8px clamp(22px,3vw,32px) clamp(24px,3.4vw,32px); }
 .col2{ display:grid; gap:16px; }
+.mapframe{ width:100%; aspect-ratio:16/9; border:0; display:block; margin-top:16px; background:var(--stone); border-radius:var(--r); }
+@media (max-width:699.98px){ .mapframe{ aspect-ratio:4/3; } }
 .shop img{ width:100%; aspect-ratio:16/10; object-fit:cover; object-position:50% 2%; border-radius:var(--r); }
 
 /* 푸터 · 하단 바 */
@@ -447,9 +449,9 @@ html:not(.js) .tabs{ display:none; }
         <figure class="shop reveal"><img loading="lazy" src="lr-shop.webp" alt="「로렌인테리어」 간판이 걸린 매장 입구" width="900" height="1125" /></figure>
         </div>
       </div>
+      <iframe class="mapframe reveal" src="https://www.google.com/maps?q=37.19861,127.11302&amp;z=17&amp;output=embed" title="로렌인테리어 동탄 본점 위치 지도 · 경기 화성시 동탄구 동탄대로시범길 134 상가동" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </section>
-
 </main>
 
 <footer class="site-foot">
