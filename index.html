@@ -32,6 +32,7 @@
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "18:00" }
   ],
+  "department": [{ "@type": "HomeAndConstructionBusiness", "name": "로렌인테리어 2호점", "telephone": "+82-31-212-9979", "address": { "@type": "PostalAddress", "streetAddress": "법조로 38 1층 103호", "addressLocality": "영통구", "addressRegion": "경기도 수원시", "addressCountry": "KR" } }],
   "sameAs": ["https://www.instagram.com/lauren_interior", "https://blog.naver.com/lauren_int"]
 }
 </script>
@@ -102,20 +103,20 @@ section[id]{ scroll-margin-top:112px; }
 .stack > .plate::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,17,14,.08) 0%, rgba(20,17,14,.34) 45%, rgba(20,17,14,.74) 100%); }
 .stack > .plate .wrap{ position:relative; z-index:1; padding-top:120px; padding-bottom:clamp(44px,7vw,84px); }
 .plate .label, .plate h1, .plate .kname, .plate .lead, .plate .rno, .plate .rname, .plate .q{ text-shadow:0 1px 18px rgba(20,17,14,.35); }
-.hero .label{ color:var(--white); }
+.hero .label, .room .rno{ color:var(--white); font-size:.9rem; }
+.hero .label, .hero .kname, .room .rno{ text-shadow:0 1px 3px rgba(20,17,14,.55), 0 1px 18px rgba(20,17,14,.45); }
 .hero h1{ margin-top:14px; font-family:var(--display); font-weight:400; font-size:clamp(2.6rem,8vw,5.6rem); line-height:1; letter-spacing:.06em; }
-.hero .kname{ margin-top:12px; font-size:.95rem; font-weight:500; letter-spacing:.24em; }
+.hero .kname{ margin-top:12px; font-size:1.05rem; font-weight:600; color:var(--white); letter-spacing:.24em; }
 .hero .lead{ margin-top:26px; font-size:clamp(1.3rem,3vw,1.75rem); font-weight:600; letter-spacing:-.02em; }
 .plate .btns{ margin-top:28px; }
 .plate .btn{ border-color:var(--white); color:var(--white); }
 .plate .btn.main{ background:var(--white); color:var(--ink); }
 @media (hover:hover){ .plate .btn:hover{ background:var(--gold); border-color:var(--gold); color:var(--ink); } }
 .plate :focus-visible{ outline-color:var(--white); }
-.room .rno{ font-family:var(--display); font-weight:400; font-size:.95rem; letter-spacing:.3em; text-transform:uppercase; color:#EFE3C8; }
+.room .rno{ font-family:var(--display); font-weight:400; font-size:1.05rem; letter-spacing:.3em; text-transform:uppercase; }
 .room .rname{ margin-top:10px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; font-family:var(--display); font-weight:400; font-size:clamp(2.4rem,7vw,4.6rem); line-height:1; letter-spacing:.05em; }
 .room .rname span{ font-family:var(--sans); font-size:clamp(1rem,2.2vw,1.2rem); font-weight:600; letter-spacing:.06em; }
 .room .q{ margin-top:22px; max-width:30em; font-size:clamp(1.15rem,2.6vw,1.55rem); font-weight:500; line-height:1.6; letter-spacing:-.02em; text-wrap:pretty; }
-@media print{ .stack > .plate picture{ position:absolute; height:100%; } .stack > .plate{ height:auto; min-height:70vh; break-inside:avoid; } }
 
 /* 한눈에 보기 */
 .facts{ background:var(--white); border-bottom:1px solid var(--line); }
@@ -227,9 +228,11 @@ html:not(.js) .tabs{ display:none; }
   .quick{ display:none; }
   .site-foot{ padding-bottom:56px; }
 }
-@media (max-width:899.98px){ .nav a:not(.btn){ display:none; } .stack > .plate{ height:calc(100svh - 104px); } .stack > .plate .wrap{ padding-top:72px; padding-bottom:calc(64px + 32px + env(safe-area-inset-bottom)); } }
+@media (max-width:899.98px){ .nav a:not(.btn){ display:none; } .stack > .plate{ height:calc(100svh - 104px); min-height:440px; } .stack > .plate .wrap{ padding-top:72px; padding-bottom:calc(64px + 32px + env(safe-area-inset-bottom)); } }
 @media (max-width:599.98px){ .sizes b{ font-size:1.7rem; } .sizes span{ letter-spacing:.08em; } }
 @media (max-width:399.98px){ .info .row{ grid-template-columns:minmax(0,1fr); gap:4px; } .site-head .logo small{ display:none; } .nav .btn{ padding:.35em .8em; } .snav{ gap:14px; } }
+@media (max-height:500px){ .snav{ display:none; } }
+@media print{ .stack > .plate picture{ position:absolute; height:100%; } .stack > .plate{ height:auto; min-height:70vh; break-inside:avoid; } }
 </style>
 </head>
 <body>
@@ -273,7 +276,7 @@ html:not(.js) .tabs{ display:none; }
   <section class="plate room" aria-labelledby="r01">
     <picture>
       <source media="(max-width:699.98px)" srcset="lr-p1-m.webp" width="900" height="1200" />
-      <img src="lr-p1.webp" alt="유리 중문과 슬릿 파티션이 있는 밝은 현관" width="1600" height="900" loading="lazy" decoding="async" />
+      <img src="lr-p1.webp" alt="유리 중문과 슬릿 파티션이 있는 밝은 현관" width="1600" height="900" decoding="async" fetchpriority="low" />
     </picture>
     <div class="wrap">
       <p class="rno" aria-hidden="true">Room 01</p>
@@ -284,7 +287,7 @@ html:not(.js) .tabs{ display:none; }
   <section class="plate room" aria-labelledby="r02">
     <picture>
       <source media="(max-width:699.98px)" srcset="lr-p2-m.webp" width="900" height="1200" />
-      <img src="lr-p2.webp" alt="화이트 상하부장과 대리석 상판의 ㄷ자 주방" width="1600" height="900" loading="lazy" decoding="async" />
+      <img src="lr-p2.webp" alt="화이트 상하부장과 대리석 상판의 ㄷ자 주방" width="1600" height="900" decoding="async" fetchpriority="low" />
     </picture>
     <div class="wrap">
       <p class="rno" aria-hidden="true">Room 02</p>
@@ -295,7 +298,7 @@ html:not(.js) .tabs{ display:none; }
   <section class="plate room" aria-labelledby="r03">
     <picture>
       <source media="(max-width:699.98px)" srcset="lr-p3-m.webp" width="900" height="1200" />
-      <img src="lr-p3.webp" alt="베이지 톤 타일과 원형 벽등, 볼 세면대가 있는 욕실" width="1600" height="900" loading="lazy" decoding="async" />
+      <img src="lr-p3.webp" alt="베이지 톤 타일과 원형 벽등, 볼 세면대가 있는 욕실" width="1600" height="900" decoding="async" fetchpriority="low" />
     </picture>
     <div class="wrap">
       <p class="rno" aria-hidden="true">Room 03</p>
@@ -306,12 +309,12 @@ html:not(.js) .tabs{ display:none; }
   <section class="plate room" aria-labelledby="r04">
     <picture>
       <source media="(max-width:699.98px)" srcset="lr-p4-m.webp" width="900" height="1200" />
-      <img src="lr-p4.webp" alt="창가 옆 블랙 프레임 유리 드레스룸" width="1600" height="900" loading="lazy" decoding="async" />
+      <img src="lr-p4.webp" alt="창가 옆 블랙 프레임 유리 드레스룸" width="1600" height="900" decoding="async" fetchpriority="low" />
     </picture>
     <div class="wrap">
       <p class="rno" aria-hidden="true">Room 04</p>
-      <h2 class="rname" id="r04">Room<span>드레스룸</span></h2>
-      <p class="q">로렌 인테리어는 고객님의 디테일한 미팅과 소통을 통해 고객님의 감성과 취향을 <span class="nw">공간에 담아드립니다.</span></p>
+      <h2 class="rname" id="r04">Dress room<span>드레스룸</span></h2>
+      <p class="q">동탄2신도시 본점 · <span class="nw">광교신도시 2호점</span></p>
       <div class="btns">
         <a class="btn main" href="tel:0313773733"><svg aria-hidden="true"><use href="#i-call"/></svg>본점 031-377-3733</a>
         <a class="btn" href="tel:0312129979"><svg aria-hidden="true"><use href="#i-call"/></svg>2호점 031-212-9979</a>
@@ -390,7 +393,7 @@ html:not(.js) .tabs{ display:none; }
       <div class="head reveal">
         <p class="no">03 · Portfolio</p>
         <h2 id="port-h">By size</h2>
-        <p>평형별 포트폴리오 <span class="nw">292개의 글</span></p>
+        <p>평형별 포트폴리오</p>
       </div>
       <ul class="sizes reveal" aria-label="평형별 포트폴리오 분류">
         <li><b>20</b><span>PY</span></li><li><b>30</b><span>PY</span></li><li><b>40</b><span>PY</span></li><li><b>50</b><span>PY</span></li><li><b>60</b><span>PY</span></li>
@@ -449,7 +452,7 @@ html:not(.js) .tabs{ display:none; }
         <figure class="shop reveal"><img loading="lazy" src="lr-shop.webp" alt="「로렌인테리어」 간판이 걸린 매장 입구" width="900" height="1125" /></figure>
         </div>
       </div>
-      <iframe class="mapframe reveal" src="https://www.google.com/maps?q=37.19861,127.11302&amp;z=17&amp;output=embed" title="로렌인테리어 동탄 본점 위치 지도 · 경기 화성시 동탄구 동탄대로시범길 134 상가동" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe class="mapframe reveal" src="https://www.google.com/maps?q=37.19911,127.11302&amp;z=17&amp;output=embed" title="로렌인테리어 동탄 본점 위치 지도 · 경기 화성시 동탄구 동탄대로시범길 134 상가동" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </section>
 </main>
