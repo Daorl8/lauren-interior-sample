@@ -11,7 +11,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="로렌 인테리어" />
 <meta property="og:title" content="로렌 인테리어 LAUREN INTERIOR · 동탄 · 광교" />
-<meta property="og:description" content="매일 만나는 호텔같은 공간," />
+<meta property="og:description" content="아름답고 편안한 공간을 담는 로렌 인테리어입니다." />
 <meta property="og:url" content="https://lauren-interior-sample.lgt3232.workers.dev/" />
 <meta property="og:image" content="https://lauren-interior-sample.lgt3232.workers.dev/og-lr-v01.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -98,9 +98,10 @@ section[id]{ scroll-margin-top:112px; }
 .hero{ position:relative; min-height:min(88svh,820px); display:flex; align-items:flex-end; color:var(--white); background:#cfc9bf; }
 .hero picture, .hero img{ position:absolute; inset:0; width:100%; height:100%; }
 .hero img{ object-fit:cover; object-position:50% 55%; }
-.hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,17,14,0) 35%, rgba(20,17,14,.58) 100%); }
+.hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,17,14,.08) 0%, rgba(20,17,14,.34) 45%, rgba(20,17,14,.74) 100%); }
 .hero .wrap{ position:relative; z-index:1; padding-top:120px; padding-bottom:clamp(44px,7vw,84px); }
-.hero .label{ color:#F1E6CF; }
+.hero .label{ color:var(--white); }
+.hero .label, .hero h1, .hero .kname, .hero .lead{ text-shadow:0 1px 18px rgba(20,17,14,.35); }
 .hero h1{ margin-top:14px; font-family:var(--display); font-weight:400; font-size:clamp(2.6rem,8vw,5.6rem); line-height:1; letter-spacing:.06em; }
 .hero .kname{ margin-top:12px; font-size:.95rem; font-weight:500; letter-spacing:.24em; }
 .hero .lead{ margin-top:26px; font-size:clamp(1.3rem,3vw,1.75rem); font-weight:600; letter-spacing:-.02em; }
@@ -151,12 +152,10 @@ html:not(.js) .tabs{ display:none; }
 .phil .say{ font-family:var(--display); font-weight:400; font-size:clamp(1.6rem,3.6vw,2.3rem); line-height:1.35; letter-spacing:.01em; }
 .phil .say .ko{ display:block; margin-top:10px; font-family:var(--sans); font-size:clamp(1.15rem,2.4vw,1.35rem); font-weight:600; letter-spacing:-.02em; }
 .phil .tx p:not([class]){ margin-top:16px; color:var(--body); }
-.trust{ margin-top:28px; display:grid; gap:8px; }
-.trust li{ display:flex; align-items:baseline; gap:12px; padding:14px 18px; border:1px solid var(--line); border-radius:var(--r); background:var(--white); }
-.trust li::before{ content:""; flex:none; width:7px; height:7px; background:var(--gold); transform:translateY(-2px); }
 
 /* 03 프로젝트 노트 */
 .proj-t{ font-size:clamp(1.15rem,2.6vw,1.4rem); font-weight:600; line-height:1.5; letter-spacing:-.02em; }
+.proj-t .date{ margin-left:6px; font-size:.85rem; font-weight:500; color:var(--soft); white-space:nowrap; }
 .proj-s{ margin-top:10px; color:var(--body); }
 .notes{ margin-top:28px; display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); }
 .notes li{ display:grid; gap:8px; align-content:start; padding:24px 22px; background:var(--white); }
@@ -194,7 +193,6 @@ html:not(.js) .tabs{ display:none; }
 .studio .btns{ padding:8px clamp(22px,3vw,32px) clamp(24px,3.4vw,32px); }
 .col2{ display:grid; gap:16px; }
 .shop img{ width:100%; aspect-ratio:16/10; object-fit:cover; object-position:50% 2%; border-radius:var(--r); }
-.mapframe{ width:100%; aspect-ratio:16/9; border:0; display:block; background:var(--stone); border-radius:var(--r); margin-top:16px; }
 
 /* 마무리 · 푸터 · 하단 바 */
 .close{ text-align:center; }
@@ -232,9 +230,9 @@ html:not(.js) .tabs{ display:none; }
   .quick{ display:none; }
   .site-foot{ padding-bottom:56px; }
 }
-@media (max-width:899.98px){ .nav a:not(.btn){ display:none; } }
+@media (max-width:899.98px){ .nav a:not(.btn){ display:none; } .hero{ min-height:calc(100svh - 104px - 64px); } .hero .wrap{ padding-top:72px; padding-bottom:32px; } }
 @media (max-width:599.98px){ .sizes b{ font-size:1.7rem; } .sizes span{ letter-spacing:.08em; } }
-@media (max-width:399.98px){ .site-head .logo small{ display:none; } .nav .btn{ padding:.35em .8em; } .snav{ gap:14px; } }
+@media (max-width:399.98px){ .info .row{ grid-template-columns:minmax(0,1fr); gap:4px; } .site-head .logo small{ display:none; } .nav .btn{ padding:.35em .8em; } .snav{ gap:14px; } }
 </style>
 </head>
 <body>
@@ -279,7 +277,7 @@ html:not(.js) .tabs{ display:none; }
       <li><b>License</b>실내건축공사업 <span class="nw">면허 보유</span></li>
       <li><b>Dongtan</b>동탄2신도시 본점</li>
       <li><b>Gwanggyo</b>광교신도시 2호점</li>
-      <li><b>Portfolio</b>평형별 포트폴리오 <span class="nw">292개의 글</span></li>
+      <li><b>Portfolio</b>20PY – 60PY <span class="nw">평형별 포트폴리오</span></li>
     </ul>
   </div>
 
@@ -329,10 +327,6 @@ html:not(.js) .tabs{ display:none; }
           <p class="say">Beautiful, comfortable space<span class="ko">아름답고 편안한 공간을 담는 <span class="nw">로렌 인테리어입니다.</span></span></p>
           <p>고객님 한 분 한 분 디테일한 미팅을 통해 원하시는 감성과 취향을 담은 공간을 만듭니다.</p>
           <p>로렌 인테리어는 유행적인 화려함보다는 오랫동안 보아도 편안하고 아름다운 디자인을 추구합니다.</p>
-          <ul class="trust">
-            <li>실내건축공사업 면허 보유</li>
-            <li>동탄2신도시 본점 · 광교신도시 2호점</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -345,8 +339,8 @@ html:not(.js) .tabs{ display:none; }
         <h2 id="proj-h">Latest project</h2>
       </div>
       <div class="reveal">
-        <p class="proj-t">[동탄 인테리어] 청계동 동탄역시범대원칸타빌 <span class="nw">33(B)PY</span></p>
-        <p class="proj-s">회벽 텍스처와 그레이톤을 베이스로 월넛 우드 포인트를 담아 고급스럽고 모던하게 스타일링한 공간</p>
+        <p class="proj-t">[동탄 인테리어] 청계동 동탄역시범대원칸타빌 <span class="nw">33(B)PY</span> <small class="date">2026. 12. 4.</small></p>
+        <p class="proj-s">회벽 텍스처와 그레이톤을 베이스로 월넛 우드 포인트를 담아 고급스럽고 모던하게 <span class="nw">스타일링한 공간</span></p>
       </div>
       <ul class="notes reveal">
         <li><span class="k">Entry<small>현관</small></span><p>회벽 텍스처의 현관 중문과 라이트 그레이 컬러 베이스로 세련된 무드의 현관 공간. 블랙 프레임의 슬라이드 중문을 패브릭 접합유리와 조화롭게 매치하여 포인트를 주었습니다.</p></li>
@@ -399,9 +393,9 @@ html:not(.js) .tabs{ display:none; }
           <div class="top"><h3>Dongtan<small>동탄2신도시 본점</small></h3></div>
           <dl class="info">
             <div class="row"><dt>Address</dt><dd>경기 화성시 동탄구 동탄대로시범길 134 <span class="nw">상가동 1층 54호</span><small>( 카림 애비뉴 상가 <span class="nw">일리에콩브레 옆 )</span></small></dd></div>
-            <div class="row"><dt>Street</dt><dd>지상 _ 반도유보라 4차 카림에비뉴 상가 큰 길가 사거리 일리에콩브레를 찾으신 후 자전거 가게 <span class="nw">방향으로 올라오시면</span> 되세요!</dd></div>
+            <div class="row"><dt>Street</dt><dd>지상 _ 반도유보라 4차 카림에비뉴 상가 큰 길가 사거리 일리에콩브레를 찾으신 후 자전거 가게 방향으로 <span class="nw">올라오시면 되세요!</span></dd></div>
             <div class="row"><dt>Parking</dt><dd>지하 _ 지하 주차장 C존 출입구 찾으신 후 가까운 곳에 주차 후 C존 출입구 방향 계단 올라오셔서 오른쪽으로 내려오시면 찾기 <span class="nw">수월 하실 거에요</span></dd></div>
-            <div class="row"><dt>Hours</dt><dd><span class="hours"><span>월–금</span><span class="nw">10:00 - 18:00</span><span>토 · 일</span><span>정기휴무</span></span></dd></div>
+            <div class="row"><dt>Hours</dt><dd><span class="hours"><span>월–금</span><span class="nw">10:00 - 18:00</span><span class="nw">토 · 일</span><span>정기휴무</span></span></dd></div>
             <div class="row"><dt>Call</dt><dd><a href="tel:0313773733">031-377-3733</a></dd></div>
           </dl>
           <div class="btns">
@@ -424,7 +418,6 @@ html:not(.js) .tabs{ display:none; }
         <figure class="shop reveal"><img loading="lazy" src="lr-shop.webp" alt="「로렌인테리어」 간판이 걸린 매장 입구" width="900" height="1125" /></figure>
         </div>
       </div>
-      <iframe class="mapframe reveal" src="https://www.google.com/maps?q=%EA%B2%BD%EA%B8%B0%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EB%8F%99%ED%83%84%EA%B5%AC%20%EB%8F%99%ED%83%84%EB%8C%80%EB%A1%9C%EC%8B%9C%EB%B2%94%EA%B8%B8%20134&amp;z=16&amp;output=embed" title="로렌인테리어 동탄 본점 위치 지도 · 경기 화성시 동탄구 동탄대로시범길 134" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </section>
 
