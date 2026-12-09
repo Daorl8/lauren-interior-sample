@@ -94,22 +94,28 @@ section[id]{ scroll-margin-top:112px; }
 .snav::-webkit-scrollbar{ display:none; }
 .snav a{ flex:none; font-size:.88rem; font-weight:500; }
 
-/* 히어로 · 풀블리드 사진 */
-.hero{ position:relative; min-height:min(88svh,820px); display:flex; align-items:flex-end; color:var(--white); background:#cfc9bf; }
-.hero picture, .hero img{ position:absolute; inset:0; width:100%; height:100%; }
-.hero img{ object-fit:cover; object-position:50% 55%; }
-.hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,17,14,.08) 0%, rgba(20,17,14,.34) 45%, rgba(20,17,14,.74) 100%); }
-.hero .wrap{ position:relative; z-index:1; padding-top:120px; padding-bottom:clamp(44px,7vw,84px); }
+/* 히어로 + 객실 장 4 · 사진은 화면에 고정(position:fixed) · 장은 clip-path로 자기 영역만 → 아래 장이 위 장을 덮으며 넘어감 · 글은 왼쪽 아래 */
+.stack > .plate{ position:relative; display:flex; align-items:flex-end; height:calc(100svh - 69px); min-height:520px; overflow:hidden; clip-path:inset(0); color:var(--white); background:#cfc9bf; }
+.stack > .plate picture{ position:fixed; inset:0; width:100%; height:100vh; }
+.stack > .plate img{ width:100%; height:100%; object-fit:cover; }
+.hero img{ object-position:50% 55%; }
+.stack > .plate::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,17,14,.08) 0%, rgba(20,17,14,.34) 45%, rgba(20,17,14,.74) 100%); }
+.stack > .plate .wrap{ position:relative; z-index:1; padding-top:120px; padding-bottom:clamp(44px,7vw,84px); }
+.plate .label, .plate h1, .plate .kname, .plate .lead, .plate .rno, .plate .rname, .plate .q{ text-shadow:0 1px 18px rgba(20,17,14,.35); }
 .hero .label{ color:var(--white); }
-.hero .label, .hero h1, .hero .kname, .hero .lead{ text-shadow:0 1px 18px rgba(20,17,14,.35); }
 .hero h1{ margin-top:14px; font-family:var(--display); font-weight:400; font-size:clamp(2.6rem,8vw,5.6rem); line-height:1; letter-spacing:.06em; }
 .hero .kname{ margin-top:12px; font-size:.95rem; font-weight:500; letter-spacing:.24em; }
 .hero .lead{ margin-top:26px; font-size:clamp(1.3rem,3vw,1.75rem); font-weight:600; letter-spacing:-.02em; }
-.hero .btns{ margin-top:28px; }
-.hero .btn{ border-color:var(--white); color:var(--white); }
-.hero .btn.main{ background:var(--white); color:var(--ink); }
-@media (hover:hover){ .hero .btn:hover{ background:var(--gold); border-color:var(--gold); color:var(--ink); } }
-.hero :focus-visible{ outline-color:var(--white); }
+.plate .btns{ margin-top:28px; }
+.plate .btn{ border-color:var(--white); color:var(--white); }
+.plate .btn.main{ background:var(--white); color:var(--ink); }
+@media (hover:hover){ .plate .btn:hover{ background:var(--gold); border-color:var(--gold); color:var(--ink); } }
+.plate :focus-visible{ outline-color:var(--white); }
+.room .rno{ font-family:var(--display); font-weight:400; font-size:.95rem; letter-spacing:.3em; text-transform:uppercase; color:#EFE3C8; }
+.room .rname{ margin-top:10px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; font-family:var(--display); font-weight:400; font-size:clamp(2.4rem,7vw,4.6rem); line-height:1; letter-spacing:.05em; }
+.room .rname span{ font-family:var(--sans); font-size:clamp(1rem,2.2vw,1.2rem); font-weight:600; letter-spacing:.06em; }
+.room .q{ margin-top:22px; max-width:30em; font-size:clamp(1.15rem,2.6vw,1.55rem); font-weight:500; line-height:1.6; letter-spacing:-.02em; text-wrap:pretty; }
+@media print{ .stack > .plate picture{ position:absolute; height:100%; } .stack > .plate{ height:auto; min-height:70vh; break-inside:avoid; } }
 
 /* 한눈에 보기 */
 .facts{ background:var(--white); border-bottom:1px solid var(--line); }
@@ -146,12 +152,6 @@ html:not(.js) .tabs{ display:none; }
 .gal img{ width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:var(--r); background:var(--stone); }
 .gnote{ margin-top:16px; font-size:.9rem; color:var(--soft); }
 
-/* 02 철학 */
-.phil{ display:grid; gap:40px; align-items:center; }
-.phil .ph img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r); }
-.phil .say{ font-family:var(--display); font-weight:400; font-size:clamp(1.6rem,3.6vw,2.3rem); line-height:1.35; letter-spacing:.01em; }
-.phil .say .ko{ display:block; margin-top:10px; font-family:var(--sans); font-size:clamp(1.15rem,2.4vw,1.35rem); font-weight:600; letter-spacing:-.02em; }
-.phil .tx p:not([class]){ margin-top:16px; color:var(--body); }
 
 /* 03 프로젝트 노트 */
 .proj-t{ font-size:clamp(1.15rem,2.6vw,1.4rem); font-weight:600; line-height:1.5; letter-spacing:-.02em; }
@@ -194,11 +194,7 @@ html:not(.js) .tabs{ display:none; }
 .col2{ display:grid; gap:16px; }
 .shop img{ width:100%; aspect-ratio:16/10; object-fit:cover; object-position:50% 2%; border-radius:var(--r); }
 
-/* 마무리 · 푸터 · 하단 바 */
-.close{ text-align:center; }
-.close .mark{ font-family:var(--display); font-weight:400; font-size:clamp(2.4rem,7vw,4.2rem); line-height:1; letter-spacing:.2em; }
-.close .say{ margin-top:24px; font-size:clamp(1.1rem,2.4vw,1.35rem); font-weight:600; line-height:1.65; letter-spacing:-.02em; text-wrap:balance; }
-.close .btns{ justify-content:center; margin-top:32px; }
+/* 푸터 · 하단 바 */
 .site-foot{ border-top:1px solid var(--line); padding:44px 0 120px; font-size:.86rem; color:var(--soft); }
 .site-foot .wrap{ display:grid; gap:6px; }
 .site-foot .logo{ margin-bottom:10px; color:var(--ink); }
@@ -224,13 +220,12 @@ html:not(.js) .tabs{ display:none; }
 }
 @media (min-width:900px){
   .snav{ display:none; }
-  .phil{ grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(40px,5vw,72px); }
   .studios{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
   .gal.g4{ grid-template-columns:repeat(4,minmax(0,1fr)); }
   .quick{ display:none; }
   .site-foot{ padding-bottom:56px; }
 }
-@media (max-width:899.98px){ .nav a:not(.btn){ display:none; } .hero{ min-height:calc(100svh - 104px - 64px); } .hero .wrap{ padding-top:72px; padding-bottom:32px; } }
+@media (max-width:899.98px){ .nav a:not(.btn){ display:none; } .stack > .plate{ height:calc(100svh - 104px); } .stack > .plate .wrap{ padding-top:72px; padding-bottom:calc(64px + 32px + env(safe-area-inset-bottom)); } }
 @media (max-width:599.98px){ .sizes b{ font-size:1.7rem; } .sizes span{ letter-spacing:.08em; } }
 @media (max-width:399.98px){ .info .row{ grid-template-columns:minmax(0,1fr); gap:4px; } .site-head .logo small{ display:none; } .nav .btn{ padding:.35em .8em; } .snav{ gap:14px; } }
 </style>
@@ -245,17 +240,18 @@ html:not(.js) .tabs{ display:none; }
   <div class="wrap bar">
     <a class="logo" href="#top" aria-label="LAUREN 로렌 인테리어 처음으로">LAUREN<small>로렌 인테리어</small></a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#space">공간</a><a href="#philosophy">디자인</a><a href="#project">프로젝트</a><a href="#portfolio">포트폴리오</a><a href="#studios">지점 안내</a>
+      <a href="#space">공간</a><a href="#project">프로젝트</a><a href="#portfolio">포트폴리오</a><a href="#studios">지점 안내</a>
       <a class="btn main" href="tel:0313773733">전화 상담</a>
     </nav>
   </div>
   <nav class="snav" aria-label="섹션 바로가기">
-    <a href="#space">공간</a><a href="#philosophy">디자인</a><a href="#project">프로젝트</a><a href="#portfolio">포트폴리오</a><a href="#studios">지점 안내</a>
+    <a href="#space">공간</a><a href="#project">프로젝트</a><a href="#portfolio">포트폴리오</a><a href="#studios">지점 안내</a>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero" id="top" aria-labelledby="hero-h">
+<div class="stack">
+  <section class="plate hero" id="top" aria-labelledby="hero-h">
     <picture>
       <source media="(max-width:699.98px)" srcset="lr-hero-m.webp" width="900" height="1125" />
       <img src="lr-hero.webp" alt="창가로 빛이 드는 라이트 그레이 톤 거실과 우물 천정 간접조명" width="1800" height="1125" fetchpriority="high" />
@@ -271,6 +267,56 @@ html:not(.js) .tabs{ display:none; }
       </div>
     </div>
   </section>
+
+  <section class="plate room" aria-labelledby="r01">
+    <picture>
+      <source media="(max-width:699.98px)" srcset="lr-p1-m.webp" width="900" height="1200" />
+      <img src="lr-p1.webp" alt="유리 중문과 슬릿 파티션이 있는 밝은 현관" width="1600" height="900" loading="lazy" decoding="async" />
+    </picture>
+    <div class="wrap">
+      <p class="rno" aria-hidden="true">Room 01</p>
+      <h2 class="rname" id="r01">Entry<span>현관</span></h2>
+      <p class="q">아름답고 편안한 공간을 담는 <span class="nw">로렌 인테리어입니다.</span></p>
+    </div>
+  </section>
+  <section class="plate room" aria-labelledby="r02">
+    <picture>
+      <source media="(max-width:699.98px)" srcset="lr-p2-m.webp" width="900" height="1200" />
+      <img src="lr-p2.webp" alt="화이트 상하부장과 대리석 상판의 ㄷ자 주방" width="1600" height="900" loading="lazy" decoding="async" />
+    </picture>
+    <div class="wrap">
+      <p class="rno" aria-hidden="true">Room 02</p>
+      <h2 class="rname" id="r02">Kitchen<span>주방</span></h2>
+      <p class="q">고객님 한 분 한 분 디테일한 미팅을 통해 원하시는 감성과 취향을 담은 <span class="nw">공간을 만듭니다.</span></p>
+    </div>
+  </section>
+  <section class="plate room" aria-labelledby="r03">
+    <picture>
+      <source media="(max-width:699.98px)" srcset="lr-p3-m.webp" width="900" height="1200" />
+      <img src="lr-p3.webp" alt="베이지 톤 타일과 원형 벽등, 볼 세면대가 있는 욕실" width="1600" height="900" loading="lazy" decoding="async" />
+    </picture>
+    <div class="wrap">
+      <p class="rno" aria-hidden="true">Room 03</p>
+      <h2 class="rname" id="r03">Bath<span>욕실</span></h2>
+      <p class="q">로렌 인테리어는 유행적인 화려함보다는 오랫동안 보아도 편안하고 아름다운 <span class="nw">디자인을 추구합니다.</span></p>
+    </div>
+  </section>
+  <section class="plate room" aria-labelledby="r04">
+    <picture>
+      <source media="(max-width:699.98px)" srcset="lr-p4-m.webp" width="900" height="1200" />
+      <img src="lr-p4.webp" alt="창가 옆 블랙 프레임 유리 드레스룸" width="1600" height="900" loading="lazy" decoding="async" />
+    </picture>
+    <div class="wrap">
+      <p class="rno" aria-hidden="true">Room 04</p>
+      <h2 class="rname" id="r04">Room<span>드레스룸</span></h2>
+      <p class="q">로렌 인테리어는 고객님의 디테일한 미팅과 소통을 통해 고객님의 감성과 취향을 <span class="nw">공간에 담아드립니다.</span></p>
+      <div class="btns">
+        <a class="btn main" href="tel:0313773733"><svg aria-hidden="true"><use href="#i-call"/></svg>본점 031-377-3733</a>
+        <a class="btn" href="tel:0312129979"><svg aria-hidden="true"><use href="#i-call"/></svg>2호점 031-212-9979</a>
+      </div>
+    </div>
+  </section>
+</div>
 
   <div class="facts" aria-label="한눈에 보기">
     <ul class="wrap">
@@ -315,27 +361,10 @@ html:not(.js) .tabs{ display:none; }
     </div>
   </section>
 
-  <section class="sec tint" id="philosophy" aria-labelledby="phil-h">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="no">02 · Design</p>
-        <h2 id="phil-h">Calm &amp; lasting</h2>
-      </div>
-      <div class="phil">
-        <figure class="ph reveal"><img loading="lazy" src="lr-material.webp" alt="원목 · 석재 · 가죽 마감재 샘플을 모아 둔 자재 보드" width="900" height="1126" /></figure>
-        <div class="tx reveal">
-          <p class="say">Beautiful, comfortable space<span class="ko">아름답고 편안한 공간을 담는 <span class="nw">로렌 인테리어입니다.</span></span></p>
-          <p>고객님 한 분 한 분 디테일한 미팅을 통해 원하시는 감성과 취향을 담은 공간을 만듭니다.</p>
-          <p>로렌 인테리어는 유행적인 화려함보다는 오랫동안 보아도 편안하고 아름다운 디자인을 추구합니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="sec proj" id="project" aria-labelledby="proj-h">
     <div class="wrap">
       <div class="head reveal">
-        <p class="no">03 · Project note</p>
+        <p class="no">02 · Project note</p>
         <h2 id="proj-h">Latest project</h2>
       </div>
       <div class="reveal">
@@ -357,7 +386,7 @@ html:not(.js) .tabs{ display:none; }
   <section class="sec tint port" id="portfolio" aria-labelledby="port-h">
     <div class="wrap">
       <div class="head reveal">
-        <p class="no">04 · Portfolio</p>
+        <p class="no">03 · Portfolio</p>
         <h2 id="port-h">By size</h2>
         <p>평형별 포트폴리오 <span class="nw">292개의 글</span></p>
       </div>
@@ -384,7 +413,7 @@ html:not(.js) .tabs{ display:none; }
   <section class="sec" id="studios" aria-labelledby="st-h">
     <div class="wrap">
       <div class="head reveal">
-        <p class="no">05 · Studios</p>
+        <p class="no">04 · Studios</p>
         <h2 id="st-h">Two studios</h2>
         <p>월~금 <span class="nw">10:00 - 18:00</span> · 토 · 일 정기휴무</p>
       </div>
@@ -421,16 +450,6 @@ html:not(.js) .tabs{ display:none; }
     </div>
   </section>
 
-  <section class="sec tint" aria-label="마무리">
-    <div class="wrap close reveal">
-      <p class="mark" aria-hidden="true">LAUREN</p>
-      <p class="say">로렌 인테리어는 고객님의 디테일한 미팅과 소통을 통해 <span class="nw">고객님의 감성과 취향을</span> 공간에 담아드립니다.</p>
-      <div class="btns">
-        <a class="btn main" href="tel:0313773733"><svg aria-hidden="true"><use href="#i-call"/></svg>본점 031-377-3733</a>
-        <a class="btn" href="tel:0312129979"><svg aria-hidden="true"><use href="#i-call"/></svg>2호점 031-212-9979</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-foot">
@@ -479,15 +498,7 @@ html:not(.js) .tabs{ display:none; }
 
   /* 앵커 이동(R-25) */
   document.addEventListener('click',function(e){
-    var a=e.target.closest ? e.target.closest('a[href^="#"]') : null; if(!a) return;
-    var id=a.getAttribute('href'); if(id.length<2) return;
-    var el=document.querySelector(id); if(!el) return;
-    e.preventDefault();
-    var head=document.querySelector('.site-head'); var off=(head ? head.getBoundingClientRect().height : 0)+10;
-    var y0=window.pageYOffset, y1=(id==='#top') ? 0 : Math.max(0, el.getBoundingClientRect().top+y0-off);
-    var dur=650, s0=null, done=false;
-    function ease(p){ return p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2; }
-    function stop(){ done=true; window.removeEventListener('wheel',stop); window.removeEventListener('touchstart',stop); }
+    var a=e.target    function stop(){ done=true; window.removeEventListener('wheel',stop); window.removeEventListener('touchstart',stop); }
     function finish(){ stop(); if(id!=='#top'){ if(!el.hasAttribute('tabindex')){ el.setAttribute('tabindex','-1'); } el.focus({preventScroll:true}); } }
     window.addEventListener('wheel',stop,{passive:true}); window.addEventListener('touchstart',stop,{passive:true});
     function step(ts){ if(done) return; if(s0===null) s0=ts; var p=Math.min((ts-s0)/dur,1); window.scrollTo(0, y0+(y1-y0)*ease(p)); if(p<1){ requestAnimationFrame(step); } else { finish(); } }
