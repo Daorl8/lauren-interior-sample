@@ -143,7 +143,10 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .work .ph img{ width:100%; height:100%; object-fit:cover; }
 .work .body{ display:flex; flex-direction:column; flex:1; padding:18px 20px 20px; }
 .work .date{ font-family:var(--en); font-size:.9rem; letter-spacing:.08em; color:var(--mute); }
-.work h3{ min-height:3em; font-size:1.05rem; font-weight:700; line-height:1.5; color:var(--ink); }
+.work h3{ min-height:4.5em; font-size:1.05rem; font-weight:700; line-height:1.5; color:var(--ink); }
+.work h3 span{ display:block; }
+.work h3 .t1{ font-size:.86rem; font-weight:600; color:var(--gold-t); }
+.work h3 .t3{ font-weight:600; color:var(--body); }
 .work p{ margin-top:10px; font-size:.95rem; color:var(--body); }
 .work .links{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:auto; padding-top:18px; }
 .work .links a, .work .links span{ display:flex; align-items:center; justify-content:center; min-height:44px; padding:0 8px; border:1px solid var(--ink); border-radius:var(--r); font-size:.88rem; font-weight:600; color:var(--ink); white-space:nowrap; }
@@ -213,6 +216,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   .btns{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
   .btns .btn{ padding:0 10px; }
   .btns .btn:only-child{ grid-column:1 / -1; }
+  .btns .btn:first-child:nth-last-child(3){ grid-column:1 / -1; }
 }
 @media print{ .quick, .site-head{ display:none; } }
 </style>
