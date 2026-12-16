@@ -82,13 +82,25 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .page{ padding:clamp(64px,9vw,120px) 0; }
 .page + .page{ border-top:1px solid var(--line); }
 
-/* 홈 — 사진 모자이크 */
-.mosaic{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(8px,1.2vw,16px); padding:clamp(16px,2vw,24px) 0 0; }
-.mosaic figure{ position:relative; overflow:hidden; border-radius:var(--r); }
+/* 홈 — enos.kr 구성: 왼쪽 큰 사진 슬라이드(바가 차면 다음 장) + 오른쪽 메뉴 타일(호버 = 흰 막 + 메뉴 이름 · 누르면 페이지) */
+.mosaic{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1.2vw,16px); padding:clamp(16px,2vw,24px) 0 0; }
+.mosaic > *{ position:relative; overflow:hidden; border-radius:var(--r); background:var(--stone); }
 .mosaic img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.mosaic .m1{ aspect-ratio:4/5; }
-.mosaic .m2{ aspect-ratio:16/9; }
-.mosaic .m3, .mosaic .m4{ aspect-ratio:1/1; }
+.slider{ grid-column:1 / -1; aspect-ratio:4/5; }
+.slider .sl{ opacity:0; transition:opacity 1s ease; }
+.slider .sl.on{ opacity:1; }
+.sl-ui{ position:absolute; left:clamp(18px,4vw,60px); right:clamp(18px,4vw,60px); bottom:clamp(18px,3vw,40px); z-index:2; display:flex; align-items:center; gap:18px; color:#FFFFFF; text-shadow:0 1px 8px rgba(0,0,0,.35); }
+.sl-ui .bar{ position:relative; flex:1; max-width:240px; height:1px; background:rgba(255,255,255,.45); }
+.sl-ui .bar i{ position:absolute; left:0; top:-0.5px; height:2px; width:0; background:#FFFFFF; }
+.sl-ui .cnt{ font-family:var(--en); font-size:1rem; letter-spacing:.12em; white-space:nowrap; }
+.sl-ui .cnt b{ font-weight:400; }
+.tile{ display:block; aspect-ratio:1/1; color:var(--ink); }
+.tile img{ transition:transform .8s ease; }
+.tile .tl{ position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; font-family:var(--en); font-size:clamp(1.2rem,2.4vw,2rem); letter-spacing:.16em; background:rgba(246,244,240,.82); opacity:0; transition:opacity .4s ease; }
+.tile:hover .tl, .tile:focus-visible .tl{ opacity:1; }
+@media (hover:hover){ .tile:hover img{ transform:scale(1.04); } }
+@media (hover:none){ .tile .tl{ opacity:1; inset:auto 0 0 0; height:auto; padding:10px 0; font-size:1rem; background:rgba(246,244,240,.88); } }
+.tile:focus-visible{ outline-offset:-4px; }
 .intro{ padding:clamp(56px,8vw,110px) 0; text-align:center; }
 .intro .logo-svg{ width:clamp(180px,22vw,260px); height:auto; margin:0 auto; }
 .intro .tag{ margin-top:22px; font-size:clamp(1.1rem,1.8vw,1.3rem); font-weight:500; color:var(--ink); }
@@ -170,12 +182,13 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 }
 @media (min-width:900px){
   .quick{ display:none; }
-  .mosaic{ grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); height:calc(100svh - var(--head) - 24px); min-height:520px; max-height:860px; }
-  .mosaic figure{ aspect-ratio:auto; min-height:0; }
-  .mosaic .m1{ grid-column:1 / 3; grid-row:1 / 3; }
-  .mosaic .m2{ grid-column:3 / 5; grid-row:1 / 2; }
-  .mosaic .m3{ grid-column:3 / 4; grid-row:2 / 3; }
-  .mosaic .m4{ grid-column:4 / 5; grid-row:2 / 3; }
+  .mosaic{ grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:5fr 4fr 4fr; height:calc(100svh - var(--head) - 24px); min-height:560px; max-height:900px; }
+  .mosaic > *{ aspect-ratio:auto; }
+  .slider{ grid-column:1 / 3; grid-row:1 / 4; }
+  .m2{ grid-column:3 / 5; grid-row:1 / 2; }
+  .m3{ grid-column:3 / 4; grid-row:2 / 3; }
+  .m4{ grid-column:3 / 4; grid-row:3 / 4; }
+  .m5{ grid-column:4 / 5; grid-row:2 / 4; }
   .about-grid{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); }
   .works{ grid-template-columns:repeat(4,minmax(0,1fr)); }
   .steps{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
@@ -190,8 +203,8 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   .snav a[aria-current="page"]{ color:var(--gold-t); }
   .site-foot{ padding-bottom:calc(64px + 56px); }
 }
-@media (max-width:899.98px) and (min-width:600px){ .mosaic{ grid-template-columns:repeat(2,minmax(0,1fr)); } .mosaic .m1, .mosaic .m2{ grid-column:1 / -1; } .mosaic .m1{ aspect-ratio:16/10; } }
-@media (max-width:599.98px){ .mosaic .m1{ aspect-ratio:4/3; } .mosaic .m3, .mosaic .m4{ display:none; } }
+@media (max-width:899.98px) and (min-width:600px){ .slider{ aspect-ratio:16/11; } .m2{ grid-column:1 / -1; aspect-ratio:16/8; } }
+@media (max-width:599.98px){ .slider{ aspect-ratio:4/5; } .m2{ grid-column:1 / -1; aspect-ratio:16/9; } }
 @media (min-width:480px) and (max-height:500px){ .snav{ display:none; } :root{ --head:65px; } }
 @media (max-width:439.98px){
   .btns{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
@@ -215,12 +228,22 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 <main id="main">
 <div class="wrap">
   <div class="mosaic">
-    <figure class="m1"><img src="lr-hero.webp" alt="밝은 거실과 간접조명 천장" width="1800" height="1125" fetchpriority="high" /></figure>
-    <figure class="m2"><img src="lr-p2.webp" alt="ㄷ자 대면형 주방" width="1600" height="900" /></figure>
-    <figure class="m3"><img src="lr-p3.webp" alt="포세린 타일 욕실" width="1600" height="900" loading="lazy" decoding="async" /></figure>
-    <figure class="m4"><img src="lr-p1.webp" alt="블랙 프레임 유리 중문 현관" width="1600" height="900" loading="lazy" decoding="async" /></figure>
+    <div class="m1 slider" aria-roledescription="슬라이드" aria-label="시공 사진">
+      <img class="sl on" src="lr-hero-m.webp" alt="밝은 거실과 간접조명 천장" width="900" height="1125" fetchpriority="high" />
+      <img class="sl" src="lr-p2-m.webp" alt="ㄷ자 대면형 주방" width="900" height="1200" />
+      <img class="sl" src="lr-p3-m.webp" alt="포세린 타일 욕실" width="900" height="1200" />
+      <div class="sl-ui" aria-hidden="true"><span class="bar"><i></i></span><span class="cnt" lang="en"><b>1</b> / 3</span></div>
+    </div>
+    <a class="tile m2" href="about.html"><img src="lr-p4.webp" alt="" width="1600" height="900" /><span class="tl" lang="en">ABOUT</span></a>
+    <a class="tile m3" href="process.html"><img src="lr-p1.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" /><span class="tl" lang="en">PROCESS</span></a>
+    <a class="tile m4" href="as.html"><img src="lr-bath1.webp" alt="" width="800" height="1067" loading="lazy" decoding="async" /><span class="tl" lang="en">A/S</span></a>
+    <a class="tile m5" href="portfolio.html"><img src="lr-liv1.webp" alt="" width="735" height="981" loading="lazy" decoding="async" /><span class="tl" lang="en">PORTFOLIO</span></a>
   </div>
 </div>
+<script>
+(function(){ var box=document.querySelector('.slider'); if(!box) return; var sl=[].slice.call(box.querySelectorAll('.sl')), bar=box.querySelector('.bar i'), cnt=box.querySelector('.cnt b'); var i=0, t=0, DUR=5000, STEP=50;
+ setInterval(function(){ t+=STEP; bar.style.width=Math.min(100,t/DUR*100)+'%'; if(t>=DUR){ t=0; sl[i].classList.remove('on'); i=(i+1)%sl.length; sl[i].classList.add('on'); cnt.textContent=i+1; bar.style.width='0%'; } }, STEP); })();
+</script>
 <section class="intro" aria-labelledby="home-h">
   <div class="wrap">
     <h1 id="home-h" class="reveal"><svg class="logo-svg" viewBox="0 0 2585 1582" role="img" aria-label="Lauren Interior house 로렌 인테리어"><use href="#lr-logo"/></svg></h1>
