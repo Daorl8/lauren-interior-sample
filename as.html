@@ -214,13 +214,14 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   .site-head .bar{ min-height:64px; gap:12px; }
   .site-head .logo .logo-svg{ height:46px; }
   .nav, .site-head .cta{ display:none; }
-  .snav{ display:flex; justify-content:center; gap:clamp(18px,6vw,32px); height:44px; align-items:center; border-top:1px solid var(--line); }
-  .snav a{ font-family:var(--en); font-size:.92rem; letter-spacing:.1em; color:var(--ink); white-space:nowrap; }
+  .snav{ display:flex; justify-content:center; gap:clamp(12px,4.4vw,32px); height:44px; align-items:center; border-top:1px solid var(--line); }
+  .snav a{ font-family:var(--en); font-size:clamp(.8rem,3.4vw,.92rem); letter-spacing:.08em; color:var(--ink); white-space:nowrap; }
   .snav a[aria-current="page"]{ color:var(--gold-t); }
   .site-foot{ padding-bottom:calc(64px + 56px); }
 }
 @media (max-width:899.98px) and (min-width:600px){ .slider{ aspect-ratio:16/11; } .m2{ grid-column:1 / -1; aspect-ratio:16/8; } }
 @media (max-width:599.98px){ .slider{ aspect-ratio:4/5; } .m2{ grid-column:1 / -1; aspect-ratio:16/9; } }
+@media (max-width:359.98px){ .snav{ gap:9px; } .snav a{ font-size:.74rem; letter-spacing:.04em; } } /* v0.4.6 메뉴 5개 · 320 한 줄 */
 @media (min-width:480px) and (max-height:500px){ .snav{ display:none; } :root{ --head:65px; } }
 @media (max-width:439.98px){
   .btns{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
@@ -240,7 +241,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
     <nav class="nav" aria-label="메뉴"><a href="about">ABOUT</a><a href="process">PROCESS</a><a href="portfolio">PORTFOLIO</a><a href="as"><span class="nw">A/S</span></a></nav>
     <a class="btn main cta" href="about#contact">CONTACT</a>
   </div>
-  <nav class="snav" aria-label="메뉴"><a href="about">ABOUT</a><a href="process">PROCESS</a><a href="portfolio">PORTFOLIO</a><a href="as"><span class="nw">A/S</span></a></nav>
+  <nav class="snav" aria-label="메뉴"><a href="about">ABOUT</a><a href="process">PROCESS</a><a href="portfolio">PORTFOLIO</a><a href="as"><span class="nw">A/S</span></a><a href="about#contact">CONTACT</a></nav>
 </header>
 <main id="main">
 <div class="banner"><img src="lr-p4.webp" alt="" width="1800" height="1125" fetchpriority="high" /><h1 lang="en"><span class="nw">A/S</span></h1></div>
