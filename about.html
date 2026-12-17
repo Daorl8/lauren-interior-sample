@@ -107,13 +107,14 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .about-grid .txt p:not([class]) + p:not([class]){ margin-top:12px; }
 .about-grid .lead{ margin-top:22px; padding-top:22px; border-top:1px solid var(--gold); font-size:1rem; color:var(--mute); }
 .about-grid .ph img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r); }
-.studios{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(20px,3vw,32px); margin-top:clamp(32px,4vw,52px); }
-.studio{ padding:clamp(22px,3vw,36px); background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
+.studios{ scroll-margin-top:calc(var(--head) + 12px); display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(20px,3vw,32px); margin-top:clamp(32px,4vw,52px); }
+.studio{ padding:clamp(22px,2.4vw,30px); background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
 .studio h3{ font-family:var(--en); font-weight:400; font-size:1.9rem; color:var(--ink); }
 .studio h3 small{ display:block; margin-top:2px; font-family:var(--ko); font-size:.95rem; font-weight:600; color:var(--gold-t); }
 .info{ margin-top:18px; border-top:1px solid var(--line); }
 .info .row{ display:grid; grid-template-columns:minmax(0,1fr); gap:2px; padding:12px 0; border-bottom:1px solid var(--line); }
 @media (min-width:500px){ .info .row{ grid-template-columns:5.4em minmax(0,1fr); gap:12px; } }
+@media (min-width:900px){ .studio .info .row{ padding:10px 0; } .studio .btns{ margin-top:16px; } } /* v0.4.5 CONTACT로 왔을 때 동탄 박스 버튼까지 한 화면에 */
 .info dt{ font-family:var(--en); font-size:.95rem; letter-spacing:.08em; color:var(--gold-t); }
 .info dd{ color:var(--ink); font-size:.98rem; }
 .info dd small{ display:block; font-size:.88rem; color:var(--mute); }
@@ -237,7 +238,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   <div class="bar">
     <a class="logo" href="./" aria-label="로렌 인테리어 홈"><svg class="logo-svg" viewBox="0 0 2585 1582" aria-hidden="true" focusable="false"><use href="#lr-logo"/></svg></a>
     <nav class="nav" aria-label="메뉴"><a href="about">ABOUT</a><a href="process">PROCESS</a><a href="portfolio">PORTFOLIO</a><a href="as"><span class="nw">A/S</span></a></nav>
-    <a class="btn main cta" href="about#location">CONTACT</a>
+    <a class="btn main cta" href="about#contact">CONTACT</a>
   </div>
   <nav class="snav" aria-label="메뉴"><a href="about">ABOUT</a><a href="process">PROCESS</a><a href="portfolio">PORTFOLIO</a><a href="as"><span class="nw">A/S</span></a></nav>
 </header>
@@ -263,7 +264,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
       <p class="label" lang="en">Location</p>
       <h2 class="h2" id="lo-h" lang="en">Location</h2>
     </div>
-    <div class="studios">
+    <div class="studios" id="contact">
       <article class="studio reveal">
         <h3 lang="en">Dongtan<small>동탄2신도시 본점</small></h3>
         <dl class="info">

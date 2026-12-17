@@ -89,11 +89,6 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .slider{ grid-column:1 / -1; aspect-ratio:4/5; }
 .slider .sl{ opacity:0; transition:opacity 1s ease; }
 .slider .sl.on{ opacity:1; }
-.sl-ui{ position:absolute; left:clamp(18px,4vw,60px); right:clamp(18px,4vw,60px); bottom:clamp(18px,3vw,40px); z-index:2; display:flex; align-items:center; gap:18px; color:#FFFFFF; text-shadow:0 1px 8px rgba(0,0,0,.35); }
-.sl-ui .bar{ position:relative; flex:1; max-width:240px; height:1px; background:rgba(255,255,255,.45); }
-.sl-ui .bar i{ position:absolute; left:0; top:-0.5px; height:2px; width:0; background:#FFFFFF; }
-.sl-ui .cnt{ font-family:var(--en); font-size:1rem; letter-spacing:.12em; white-space:nowrap; }
-.sl-ui .cnt b{ font-weight:400; }
 .tile{ display:block; aspect-ratio:1/1; color:var(--ink); }
 .tile img{ transition:transform .8s ease; }
 .tile .tl{ position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; font-family:var(--en); font-size:clamp(1.2rem,2.4vw,2rem); letter-spacing:.16em; background:rgba(246,244,240,.82); opacity:0; transition:opacity .4s ease; }
@@ -112,21 +107,27 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .about-grid .txt p:not([class]) + p:not([class]){ margin-top:12px; }
 .about-grid .lead{ margin-top:22px; padding-top:22px; border-top:1px solid var(--gold); font-size:1rem; color:var(--mute); }
 .about-grid .ph img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r); }
-.studios{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(20px,3vw,32px); margin-top:clamp(32px,4vw,52px); }
-.studio{ padding:clamp(22px,3vw,36px); background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
+.studios{ scroll-margin-top:calc(var(--head) + 12px); display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(20px,3vw,32px); margin-top:clamp(32px,4vw,52px); }
+.studio{ padding:clamp(22px,2.4vw,30px); background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
 .studio h3{ font-family:var(--en); font-weight:400; font-size:1.9rem; color:var(--ink); }
 .studio h3 small{ display:block; margin-top:2px; font-family:var(--ko); font-size:.95rem; font-weight:600; color:var(--gold-t); }
 .info{ margin-top:18px; border-top:1px solid var(--line); }
 .info .row{ display:grid; grid-template-columns:minmax(0,1fr); gap:2px; padding:12px 0; border-bottom:1px solid var(--line); }
 @media (min-width:500px){ .info .row{ grid-template-columns:5.4em minmax(0,1fr); gap:12px; } }
+@media (min-width:900px){ .studio .info .row{ padding:10px 0; } .studio .btns{ margin-top:16px; } } /* v0.4.5 CONTACT로 왔을 때 동탄 박스 버튼까지 한 화면에 */
 .info dt{ font-family:var(--en); font-size:.95rem; letter-spacing:.08em; color:var(--gold-t); }
 .info dd{ color:var(--ink); font-size:.98rem; }
 .info dd small{ display:block; font-size:.88rem; color:var(--mute); }
 .studio .btns{ margin-top:20px; }
-.mapframe{ display:block; width:100%; height:320px; margin-top:clamp(24px,3vw,36px); border:0; border-radius:var(--r); background:var(--line); }
+.maps{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(16px,2.4vw,24px); margin-top:clamp(24px,3vw,36px); }
+@media (min-width:900px){ .maps{ grid-template-columns:repeat(2,minmax(0,1fr)); } } /* v0.4.3 지점별 지도 좌우 */
+.map figcaption{ display:flex; align-items:baseline; gap:10px; margin-top:10px; font-family:var(--en); font-size:1rem; letter-spacing:.1em; color:var(--ink); }
+.map figcaption small{ font-family:var(--ko); font-size:.86rem; letter-spacing:0; color:var(--mute); }
+.mapframe{ display:block; width:100%; height:320px; border:0; border-radius:var(--r); background:var(--line); }
 
-/* Process — Step 01–08 (enos.kr 과정 이름 그대로 · 디자인은 로렌 톤) */
-.steps{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+/* Process — Step 01–07 (v0.3.8 사장님이 준 순서 · 디자인은 로렌 톤) */
+.steps{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+.steps > .step{ flex:0 0 100%; } /* v0.3.9 줄마다 가운데 정렬(7개 = PC 4 + 3 · 태블릿 2 · 2 · 2 · 1) */
 .step{ position:relative; display:flex; flex-direction:column; gap:8px; min-height:132px; padding:22px 22px 20px; background:var(--white); border:1px solid var(--line); border-top:2px solid var(--gold); border-radius:var(--r); }
 .step .no{ font-family:var(--en); font-size:1.05rem; letter-spacing:.16em; color:var(--gold-t); }
 .step .nm{ font-size:1.08rem; font-weight:600; line-height:1.5; color:var(--ink); }
@@ -138,7 +139,15 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .filters{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px 22px; }
 .filters button{ padding:6px 2px; border:0; border-bottom:1px solid transparent; background:none; font-family:var(--en); font-size:1rem; letter-spacing:.12em; color:var(--mute); cursor:pointer; }
 .filters button[aria-pressed="true"]{ color:var(--ink); border-bottom-color:var(--ink); }
-.works{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(18px,2.4vw,28px); margin-top:clamp(28px,4vw,48px); }
+/* v0.4.0 평형별 묶음 + 카드 가운데 정렬 */
+.pygroup{ margin-top:clamp(36px,5vw,64px); }
+.pygroup[hidden]{ display:none; }
+.pyh{ display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:clamp(18px,2.4vw,26px); color:var(--ink); }
+.pyh::before, .pyh::after{ content:""; width:clamp(28px,6vw,64px); height:1px; background:var(--gold); }
+.pyh .en{ font-family:var(--en); font-size:clamp(1.3rem,2.4vw,1.6rem); font-weight:400; letter-spacing:.14em; }
+.pyh small{ font-size:.9rem; font-weight:500; color:var(--mute); }
+.works{ display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(18px,2.4vw,28px); }
+.works > .work{ flex:0 0 100%; }
 .work{ display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
 .work .ph{ overflow:hidden; aspect-ratio:16/10; background:var(--stone); border-radius:var(--r) var(--r) 0 0; }
 .work .ph img{ width:100%; height:100%; object-fit:cover; }
@@ -182,8 +191,8 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .quick a.main{ background:var(--ink); color:var(--paper); --focus:#FFFFFF; }
 
 @media (min-width:600px){
-  .works{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .steps{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .works > .work{ flex-basis:calc((100% - clamp(18px,2.4vw,28px)) / 2); }
+  .steps > .step{ flex-basis:calc((100% - 12px) / 2); }
   .studios{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (min-width:900px){
@@ -196,8 +205,9 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   .m4{ grid-column:3 / 4; grid-row:3 / 4; }
   .m5{ grid-column:4 / 5; grid-row:2 / 4; }
   .about-grid{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); }
-  .works{ grid-template-columns:repeat(4,minmax(0,1fr)); }
-  .steps{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+  .works > .work{ flex-basis:calc((100% - 2 * clamp(18px,2.4vw,28px)) / 3); }
+  .steps{ gap:16px; }
+  .steps > .step{ flex-basis:calc((100% - 48px) / 4); }
 }
 @media (max-width:899.98px){
   :root{ --head:109px; }
@@ -228,7 +238,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   <div class="bar">
     <a class="logo" href="./" aria-label="로렌 인테리어 홈"><svg class="logo-svg" viewBox="0 0 2585 1582" aria-hidden="true" focusable="false"><use href="#lr-logo"/></svg></a>
     <nav class="nav" aria-label="메뉴"><a href="about">ABOUT</a><a href="process">PROCESS</a><a href="portfolio">PORTFOLIO</a><a href="as"><span class="nw">A/S</span></a></nav>
-    <a class="btn main cta" href="about#location">CONTACT</a>
+    <a class="btn main cta" href="about#contact">CONTACT</a>
   </div>
   <nav class="snav" aria-label="메뉴"><a href="about">ABOUT</a><a href="process">PROCESS</a><a href="portfolio">PORTFOLIO</a><a href="as"><span class="nw">A/S</span></a></nav>
 </header>
