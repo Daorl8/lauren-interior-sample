@@ -126,7 +126,8 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .mapframe{ display:block; width:100%; height:320px; margin-top:clamp(24px,3vw,36px); border:0; border-radius:var(--r); background:var(--line); }
 
 /* Process — Step 01–07 (v0.3.8 사장님이 준 순서 · 디자인은 로렌 톤) */
-.steps{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.steps{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+.steps > .step{ flex:0 0 100%; } /* v0.3.9 줄마다 가운데 정렬(7개 = PC 4 + 3 · 태블릿 2 · 2 · 2 · 1) */
 .step{ position:relative; display:flex; flex-direction:column; gap:8px; min-height:132px; padding:22px 22px 20px; background:var(--white); border:1px solid var(--line); border-top:2px solid var(--gold); border-radius:var(--r); }
 .step .no{ font-family:var(--en); font-size:1.05rem; letter-spacing:.16em; color:var(--gold-t); }
 .step .nm{ font-size:1.08rem; font-weight:600; line-height:1.5; color:var(--ink); }
@@ -138,7 +139,15 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .filters{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px 22px; }
 .filters button{ padding:6px 2px; border:0; border-bottom:1px solid transparent; background:none; font-family:var(--en); font-size:1rem; letter-spacing:.12em; color:var(--mute); cursor:pointer; }
 .filters button[aria-pressed="true"]{ color:var(--ink); border-bottom-color:var(--ink); }
-.works{ display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(18px,2.4vw,28px); margin-top:clamp(28px,4vw,48px); }
+/* v0.4.0 평형별 묶음 + 카드 가운데 정렬 */
+.pygroup{ margin-top:clamp(36px,5vw,64px); }
+.pygroup[hidden]{ display:none; }
+.pyh{ display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:clamp(18px,2.4vw,26px); color:var(--ink); }
+.pyh::before, .pyh::after{ content:""; width:clamp(28px,6vw,64px); height:1px; background:var(--gold); }
+.pyh .en{ font-family:var(--en); font-size:clamp(1.3rem,2.4vw,1.6rem); font-weight:400; letter-spacing:.14em; }
+.pyh small{ font-size:.9rem; font-weight:500; color:var(--mute); }
+.works{ display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(18px,2.4vw,28px); }
+.works > .work{ flex:0 0 100%; }
 .work{ display:flex; flex-direction:column; background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
 .work .ph{ overflow:hidden; aspect-ratio:16/10; background:var(--stone); border-radius:var(--r) var(--r) 0 0; }
 .work .ph img{ width:100%; height:100%; object-fit:cover; }
@@ -182,8 +191,8 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .quick a.main{ background:var(--ink); color:var(--paper); --focus:#FFFFFF; }
 
 @media (min-width:600px){
-  .works{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .steps{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .works > .work{ flex-basis:calc((100% - clamp(18px,2.4vw,28px)) / 2); }
+  .steps > .step{ flex-basis:calc((100% - 12px) / 2); }
   .studios{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (min-width:900px){
@@ -196,8 +205,9 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   .m4{ grid-column:3 / 4; grid-row:3 / 4; }
   .m5{ grid-column:4 / 5; grid-row:2 / 4; }
   .about-grid{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); }
-  .works{ grid-template-columns:repeat(4,minmax(0,1fr)); }
-  .steps{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+  .works > .work{ flex-basis:calc((100% - 2 * clamp(18px,2.4vw,28px)) / 3); }
+  .steps{ gap:16px; }
+  .steps > .step{ flex-basis:calc((100% - 48px) / 4); }
 }
 @media (max-width:899.98px){
   :root{ --head:109px; }
@@ -242,49 +252,63 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
       <button type="button" data-f="30PY" aria-pressed="false" lang="en">30PY</button>
       <button type="button" data-f="40PY" aria-pressed="false" lang="en">40PY</button>
     </div>
-    <div class="works">
-      <article class="work reveal" data-cat="20PY">
-        <div class="ph"><img src="lr-pf-central.webp" alt="[동탄 인테리어] 청계동 동탄역센트럴푸르지오 25(A) PY 시공 사진" width="600" height="198" loading="lazy" decoding="async" /></div>
-        <div class="body">
-          <h3><span class="t1">[동탄 인테리어]</span> <span class="t2">청계동 동탄역센트럴푸르지오</span> <span class="t3" lang="en">25(A) PY</span></h3>
-          <div class="links"><a href="https://m.blog.naver.com/lauren_int/223935533333" target="_blank" rel="noopener">네이버 블로그</a><a href="https://ozip.me/p3ovpyP" target="_blank" rel="noopener">오늘의집</a></div>
-        </div>
-      </article>
-      <article class="work reveal" data-cat="30PY">
-        <div class="ph"><img src="lr-pf-rinstrauss.webp" alt="[동탄 인테리어] 여울동 동탄역 린스트라우스 37(A)PY 시공 사진" width="600" height="198" loading="lazy" decoding="async" /></div>
-        <div class="body">
-          <h3><span class="t1">[동탄 인테리어]</span> <span class="t2">여울동 동탄역 린스트라우스</span> <span class="t3" lang="en">37(A)PY</span></h3>
-          <div class="links"><a href="https://m.blog.naver.com/lauren_int/224400005918" target="_blank" rel="noopener">네이버 블로그</a><a href="https://ozip.me/SkHoG1U" target="_blank" rel="noopener">오늘의집</a></div>
-        </div>
-      </article>
-      <article class="work reveal" data-cat="30PY">
-        <div class="ph"><img src="lr-pf-bando4.webp" alt="[동탄 인테리어] 청계동 동탄역시범반도유보라아이비파크4차 34(A)PY 시공 사진" width="600" height="198" loading="lazy" decoding="async" /></div>
-        <div class="body">
-          <h3><span class="t1">[동탄 인테리어]</span> <span class="t2">청계동 동탄역시범반도유보라아이비파크4차</span> <span class="t3" lang="en">34(A)PY</span></h3>
-          <div class="links"><a href="https://m.blog.naver.com/lauren_int/224332292448" target="_blank" rel="noopener">네이버 블로그</a><a href="https://ozip.me/KVOb00Q" target="_blank" rel="noopener">오늘의집</a></div>
-        </div>
-      </article>
-      <article class="work reveal" data-cat="40PY">
-        <div class="ph"><img src="lr-pf-lotte.webp" alt="[동탄 인테리어] 청계동 동탄역롯데캐슬알바트로스 46(B)PY 시공 사진" width="600" height="198" loading="lazy" decoding="async" /></div>
-        <div class="body">
-          <h3><span class="t1">[동탄 인테리어]</span> <span class="t2">청계동 동탄역롯데캐슬알바트로스</span> <span class="t3" lang="en">46(B)PY</span></h3>
-          <div class="links"><a href="https://m.blog.naver.com/lauren_int/224092970852" target="_blank" rel="noopener">네이버 블로그</a><a href="https://ozip.me/eT55r76" target="_blank" rel="noopener">오늘의집</a></div>
-        </div>
-      </article>
-      <article class="work reveal" data-cat="40PY">
-        <div class="ph"><img src="lr-pf-lake9.webp" alt="[동탄 인테리어] 장지동 레이크반도유보라아이비파크 9차 40PY 시공 사진" width="600" height="450" loading="lazy" decoding="async" /></div>
-        <div class="body">
-          <h3><span class="t1">[동탄 인테리어]</span> <span class="t2">장지동 레이크반도유보라아이비파크 9차</span> <span class="t3" lang="en">40PY</span></h3>
-          <div class="links"><a href="https://m.blog.naver.com/lauren_int/224167385410" target="_blank" rel="noopener">네이버 블로그</a></div>
-        </div>
-      </article>
-    </div>
+
+    <section class="pygroup" data-cat="20PY" aria-label="20평형">
+      <h2 class="pyh"><span class="en" lang="en">20PY</span><small>20평형</small></h2>
+      <div class="works">
+        <article class="work reveal" data-cat="20PY">
+          <div class="ph"><img src="lr-pf-central.webp" alt="[동탄 인테리어] 청계동 동탄역센트럴푸르지오 25(A) PY 시공 사진" width="600" height="198" loading="lazy" decoding="async" /></div>
+          <div class="body">
+            <h3><span class="t1">[동탄 인테리어]</span> <span class="t2">청계동 동탄역센트럴푸르지오</span> <span class="t3" lang="en">25(A) PY</span></h3>
+            <div class="links"><a href="https://m.blog.naver.com/lauren_int/223935533333" target="_blank" rel="noopener">네이버 블로그</a><a href="https://ozip.me/p3ovpyP" target="_blank" rel="noopener">오늘의집</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="pygroup" data-cat="30PY" aria-label="30평형">
+      <h2 class="pyh"><span class="en" lang="en">30PY</span><small>30평형</small></h2>
+      <div class="works">
+        <article class="work reveal" data-cat="30PY">
+          <div class="ph"><img src="lr-pf-rinstrauss.webp" alt="[동탄 인테리어] 여울동 동탄역 린스트라우스 37(A)PY 시공 사진" width="600" height="198" loading="lazy" decoding="async" /></div>
+          <div class="body">
+            <h3><span class="t1">[동탄 인테리어]</span> <span class="t2">여울동 동탄역 린스트라우스</span> <span class="t3" lang="en">37(A)PY</span></h3>
+            <div class="links"><a href="https://m.blog.naver.com/lauren_int/224400005918" target="_blank" rel="noopener">네이버 블로그</a><a href="https://ozip.me/SkHoG1U" target="_blank" rel="noopener">오늘의집</a></div>
+          </div>
+        </article>
+        <article class="work reveal" data-cat="30PY">
+          <div class="ph"><img src="lr-pf-bando4.webp" alt="[동탄 인테리어] 청계동 동탄역시범반도유보라아이비파크4차 34(A)PY 시공 사진" width="600" height="198" loading="lazy" decoding="async" /></div>
+          <div class="body">
+            <h3><span class="t1">[동탄 인테리어]</span> <span class="t2">청계동 동탄역시범반도유보라아이비파크4차</span> <span class="t3" lang="en">34(A)PY</span></h3>
+            <div class="links"><a href="https://m.blog.naver.com/lauren_int/224332292448" target="_blank" rel="noopener">네이버 블로그</a><a href="https://ozip.me/KVOb00Q" target="_blank" rel="noopener">오늘의집</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="pygroup" data-cat="40PY" aria-label="40평형">
+      <h2 class="pyh"><span class="en" lang="en">40PY</span><small>40평형</small></h2>
+      <div class="works">
+        <article class="work reveal" data-cat="40PY">
+          <div class="ph"><img src="lr-pf-lotte.webp" alt="[동탄 인테리어] 청계동 동탄역롯데캐슬알바트로스 46(B)PY 시공 사진" width="600" height="198" loading="lazy" decoding="async" /></div>
+          <div class="body">
+            <h3><span class="t1">[동탄 인테리어]</span> <span class="t2">청계동 동탄역롯데캐슬알바트로스</span> <span class="t3" lang="en">46(B)PY</span></h3>
+            <div class="links"><a href="https://m.blog.naver.com/lauren_int/224092970852" target="_blank" rel="noopener">네이버 블로그</a><a href="https://ozip.me/eT55r76" target="_blank" rel="noopener">오늘의집</a></div>
+          </div>
+        </article>
+        <article class="work reveal" data-cat="40PY">
+          <div class="ph"><img src="lr-pf-lake9.webp" alt="[동탄 인테리어] 장지동 레이크반도유보라아이비파크 9차 40PY 시공 사진" width="600" height="450" loading="lazy" decoding="async" /></div>
+          <div class="body">
+            <h3><span class="t1">[동탄 인테리어]</span> <span class="t2">장지동 레이크반도유보라아이비파크 9차</span> <span class="t3" lang="en">40PY</span></h3>
+            <div class="links"><a href="https://m.blog.naver.com/lauren_int/224167385410" target="_blank" rel="noopener">네이버 블로그</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
     <div class="more reveal"><a class="btn" href="https://m.blog.naver.com/lauren_int/223658671395" target="_blank" rel="noopener">More Projects &amp; Portfolio</a></div>
   </div>
 </section>
 <script>
-(function(){ var bs=[].slice.call(document.querySelectorAll('.filters button')), ws=[].slice.call(document.querySelectorAll('.work'));
- bs.forEach(function(b){ b.addEventListener('click',function(){ var f=b.getAttribute('data-f'); bs.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); }); ws.forEach(function(w){ w.hidden = !(f==='all' || w.getAttribute('data-cat')===f); if(!w.hidden) w.classList.add('is-in'); }); }); }); })();
+(function(){ var bs=[].slice.call(document.querySelectorAll('.filters button')), ws=[].slice.call(document.querySelectorAll('.pygroup'));
+ bs.forEach(function(b){ b.addEventListener('click',function(){ var f=b.getAttribute('data-f'); bs.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); }); ws.forEach(function(w){ w.hidden = !(f==='all' || w.getAttribute('data-cat')===f); if(!w.hidden) [].forEach.call(w.querySelectorAll('.reveal'),function(r){ r.classList.add('is-in'); }); }); }); }); })();
 </script>
 </main>
 <footer class="site-foot">
