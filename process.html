@@ -126,7 +126,8 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 .mapframe{ display:block; width:100%; height:320px; margin-top:clamp(24px,3vw,36px); border:0; border-radius:var(--r); background:var(--line); }
 
 /* Process — Step 01–07 (v0.3.8 사장님이 준 순서 · 디자인은 로렌 톤) */
-.steps{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.steps{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+.steps > .step{ flex:0 0 100%; } /* v0.3.9 줄마다 가운데 정렬(7개 = PC 4 + 3 · 태블릿 2 · 2 · 2 · 1) */
 .step{ position:relative; display:flex; flex-direction:column; gap:8px; min-height:132px; padding:22px 22px 20px; background:var(--white); border:1px solid var(--line); border-top:2px solid var(--gold); border-radius:var(--r); }
 .step .no{ font-family:var(--en); font-size:1.05rem; letter-spacing:.16em; color:var(--gold-t); }
 .step .nm{ font-size:1.08rem; font-weight:600; line-height:1.5; color:var(--ink); }
@@ -183,7 +184,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 
 @media (min-width:600px){
   .works{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .steps{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .steps > .step{ flex-basis:calc((100% - 12px) / 2); }
   .studios{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (min-width:900px){
@@ -197,7 +198,8 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
   .m5{ grid-column:4 / 5; grid-row:2 / 4; }
   .about-grid{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); }
   .works{ grid-template-columns:repeat(4,minmax(0,1fr)); }
-  .steps{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+  .steps{ gap:16px; }
+  .steps > .step{ flex-basis:calc((100% - 48px) / 4); }
 }
 @media (max-width:899.98px){
   :root{ --head:109px; }
