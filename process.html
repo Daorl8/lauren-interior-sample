@@ -170,7 +170,7 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 /* A/S — 사진 자체가 버튼(누르면 네이버 폼) · 사진 위 옅은 A/S · 호버 = 확대 + 막 진해짐 + 글자 또렷 */
 .as-img{ position:relative; display:block; max-width:960px; margin:0 auto; aspect-ratio:16/9; overflow:hidden; border-radius:var(--r); background:var(--stone); }
 .as-img img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .9s ease; }
-.as-img::after{ content:""; position:absolute; inset:0; background:rgba(30,26,22,.18); transition:background .5s ease; }
+.as-img::after{ content:""; position:absolute; inset:0; background:rgba(30,26,22,.18); transition:background .5s ease; } /* v0.4.9 사진만 홈 A/S 사진으로 · 위 글자 · 막은 그대로(다올 「사진 위에 글자 뜨는 건 없애지마」) */
 .as-img .as-t{ position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; font-family:var(--en); font-weight:400; font-size:clamp(3.2rem,11vw,8rem); letter-spacing:.14em; color:rgba(255,255,255,.55); transition:color .5s ease, letter-spacing .6s ease; }
 @media (hover:hover){ .as-img:hover img{ transform:scale(1.05); } .as-img:hover::after{ background:rgba(30,26,22,.4); } .as-img:hover .as-t{ color:rgba(255,255,255,.95); letter-spacing:.2em; } }
 .as-img:focus-visible::after{ background:rgba(30,26,22,.4); }
