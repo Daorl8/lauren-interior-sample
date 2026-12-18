@@ -97,6 +97,9 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 @media (hover:hover){ .tile:hover img{ transform:scale(1.04); } }
 @media (hover:none){ .tile .tl{ opacity:1; inset:auto 0 0 0; height:auto; padding:10px 0; font-size:1rem; background:rgba(246,244,240,.88); } }
 .tile:focus-visible{ outline-offset:-4px; }
+.tile-logo{ display:flex; align-items:center; justify-content:center; background:var(--white); border:1px solid var(--line); } /* v0.4.8 사장님 요청 「about은 저희 로고로」 */
+.tile-logo .logo-svg{ width:min(46%, 240px); height:auto; transition:transform .8s ease; }
+@media (hover:hover){ .tile-logo:hover .logo-svg{ transform:scale(1.04); } }
 .intro{ padding:clamp(56px,8vw,110px) 0; text-align:center; }
 .intro .logo-svg{ width:clamp(180px,22vw,260px); height:auto; margin:0 auto; }
 .intro .tag{ margin-top:22px; font-size:clamp(1.1rem,1.8vw,1.3rem); font-weight:500; color:var(--ink); }
@@ -127,9 +130,9 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
 @media (max-width:899.98px){ .map figcaption{ display:none; } } /* 모바일은 지도가 박스 바로 아래라 이름 생략 */
 .mapframe{ display:block; width:100%; height:320px; border:0; border-radius:var(--r); background:var(--line); }
 
-/* Process — Step 01–07 (v0.3.8 사장님이 준 순서 · 디자인은 로렌 톤) */
+/* Process — Step 01–08 (v0.3.8 사장님이 준 순서 · v0.4.8 「실측 및 컨디션 체크미팅」 추가 · 디자인은 로렌 톤) */
 .steps{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
-.steps > .step{ flex:0 0 100%; } /* v0.3.9 줄마다 가운데 정렬(7개 = PC 4 + 3 · 태블릿 2 · 2 · 2 · 1) */
+.steps > .step{ flex:0 0 100%; } /* v0.3.9 줄마다 가운데 정렬(v0.4.8 8개 = PC 4 + 4 · 태블릿 2 × 4) */
 .step{ position:relative; display:flex; flex-direction:column; gap:8px; min-height:132px; padding:22px 22px 20px; background:var(--white); border:1px solid var(--line); border-top:2px solid var(--gold); border-radius:var(--r); }
 .step .no{ font-family:var(--en); font-size:1.05rem; letter-spacing:.16em; color:var(--gold-t); }
 .step .nm{ font-size:1.08rem; font-weight:600; line-height:1.5; color:var(--ink); }
@@ -253,10 +256,10 @@ body{ background:var(--paper); color:var(--body); font-family:var(--ko); font-si
       <img class="sl" src="lr-s2.webp" alt="한지 펜던트 조명과 유리블록 벽이 있는 다이닝 공간" width="900" height="1200" loading="lazy" decoding="async" />
       <img class="sl" src="lr-s1.webp" alt="베이지 대리석 아일랜드와 흰 펜던트 조명이 있는 주방" width="900" height="1200" loading="lazy" decoding="async" />
     </div>
-    <a class="tile m2" href="about"><img src="lr-p4.webp" alt="" width="1600" height="900" /><span class="tl" lang="en">ABOUT</span></a>
-    <a class="tile m3" href="process"><img src="lr-p1.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" /><span class="tl" lang="en">PROCESS</span></a>
-    <a class="tile m4" href="as"><img src="lr-bath1.webp" alt="" width="800" height="1067" loading="lazy" decoding="async" /><span class="tl nw" lang="en">A/S</span></a>
-    <a class="tile m5" href="portfolio"><img src="lr-liv1.webp" alt="" width="735" height="981" loading="lazy" decoding="async" /><span class="tl" lang="en">PORTFOLIO</span></a>
+    <a class="tile m2 tile-logo" href="about"><svg class="logo-svg" viewBox="0 0 2585 1582" aria-hidden="true" focusable="false"><use href="#lr-logo"/></svg><span class="tl" lang="en">ABOUT</span></a>
+    <a class="tile m3" href="process"><img src="lr-cat-process.webp" alt="" width="800" height="1200" loading="lazy" decoding="async" /><span class="tl" lang="en">PROCESS</span></a>
+    <a class="tile m4" href="as"><img src="lr-cat-as.webp" alt="" width="800" height="1000" loading="lazy" decoding="async" /><span class="tl nw" lang="en">A/S</span></a>
+    <a class="tile m5" href="portfolio"><img src="lr-cat-portfolio.webp" alt="" width="800" height="1000" loading="lazy" decoding="async" /><span class="tl" lang="en">PORTFOLIO</span></a>
   </div>
 </div>
 <script>
